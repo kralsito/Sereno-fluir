@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-alba: #f8bfae;
+  --color-bruma: #f3faf8;
+  --color-laguna: #0f4a52;
+  --color-noche: #08282f;
+  --color-tinta: #0b3a42;
+  --color-dorado: #f6bd45;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-mulish);
+  --font-display: var(--font-bellota);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bruma);
+  color: var(--color-tinta);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Reflejo del sol y la luna sobre el agua */
+.reflejo rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fluir 5s ease-in-out infinite alternate;
+}
+.reflejo rect:nth-child(even) {
+  animation-duration: 7s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes fluir {
+  from {
+    transform: scaleX(0.82);
+  }
+  to {
+    transform: scaleX(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reflejo rect {
+    animation: none;
+  }
 }
