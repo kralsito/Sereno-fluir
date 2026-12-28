@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Alas, Amanecer, Cartas, Chakras, Noche, Ondas } from "./components/ilustraciones";
 
@@ -353,13 +354,22 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-noche pt-6 pb-14 text-center text-bruma">
+      <footer className="bg-noche pt-6 pb-8 text-center text-bruma">
         <div className={ancho}>
           <p className="mx-auto max-w-2xl font-display text-2xl leading-snug text-balance">
             El camino hacia el bienestar comienza cuando nos damos el espacio para escucharnos.
           </p>
           <p className="mt-10 font-display text-xl font-bold">Sereno Fluir</p>
           <p className="mt-1">Bienestar · Armonía · Conexión interior</p>
+          <a
+            href="https://tecnokral.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-10 inline-flex min-h-12 items-center gap-3 rounded-full border border-bruma/30 bg-white/5 px-6 py-2 text-[0.95rem] transition-colors hover:border-bruma/60 hover:bg-white/10"
+          >
+            Sitio desarrollado por Tecnokral
+            <Image src="/images/LogoTecnokral.png" alt="" width={32} height={32} />
+          </a>
         </div>
       </footer>
     </>
